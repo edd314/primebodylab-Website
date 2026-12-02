@@ -121,6 +121,12 @@ export const videoIntroSchema = z.object({
 
 export type VideoIntro = z.infer<typeof videoIntroSchema>;
 
+export const introSplashSchema = z.object({
+  skipLabel: localizedText,
+});
+
+export type IntroSplash = z.infer<typeof introSplashSchema>;
+
 export const serviceSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   acuityTypeId: z.string().nullable(),

@@ -3,6 +3,7 @@
 import {useEffect, useState} from 'react';
 import {Link} from '@/i18n/navigation';
 import {welcomePopup} from '@/content/welcomePopup';
+import {hasSeenIntro} from '@/lib/introSplash';
 import type {Locale} from '@/content/schema';
 
 const STORAGE_KEY = 'pbl-welcome-popup-dismissed';
@@ -19,6 +20,7 @@ const SHOW_DELAY_MS = 1200;
  */
 export function WelcomePopup({locale}: {locale: Locale}) {
   const [visible, setVisible] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
@@ -27,9 +29,31 @@ export function WelcomePopup({locale}: {locale: Locale}) {
   useEffect(() => {
     if (localStorage.getItem(STORAGE_KEY)) return;
 
-    const timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
-    return () => clearTimeout(timer);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const startTimer = () => {
+      timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
+    };
+
+    // On a first visit the intro overlay is about to play; wait for it to
+    // finish rather than popping up behind/underneath it with no transition.
+    // On a repeat visit (intro already seen, or never shown) start as before.
+    if (hasSeenIntro(window.localStorage)) {
+      startTimer();
+    } else {
+      window.addEventListener('pbl:intro-dismissed', startTimer, {once: true});
+    }
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('pbl:intro-dismissed', startTimer);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    const raf = requestAnimationFrame(() => setEntered(true));
+    return () => cancelAnimationFrame(raf);
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -76,7 +100,9 @@ export function WelcomePopup({locale}: {locale: Locale}) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-popup-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-6"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-6 transition-opacity duration-300 ${
+        entered ? 'opacity-100' : 'opacity-0'
+      }`}
       onClick={(e) => e.target === e.currentTarget && dismiss()}
     >
       <div className="relative w-full max-w-sm rounded-2xl border border-line bg-surface p-7">
