@@ -91,7 +91,7 @@ export function IntroSplash({
     <div
       role="presentation"
       onClick={handleSkip}
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-ink transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[60] flex items-center justify-center overflow-hidden bg-ink transition-opacity duration-300 ${
         phase === 'exiting' ? 'opacity-0' : 'opacity-100'
       }`}
       style={{perspective: '1000px'}}

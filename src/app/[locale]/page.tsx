@@ -4,9 +4,11 @@ import {companies} from '@/content/companies';
 import {bookCta} from '@/lib/nav';
 import {images} from '@/content/images';
 import {videoIntro} from '@/content/videoIntro';
+import {introSplash} from '@/content/introSplash';
 import {getService} from '@/content/services';
 import {getCompanyRatePerMinute} from '@/lib/pricing';
 import {Hero} from '@/components/sections/Hero';
+import {IntroSplash} from '@/components/sections/IntroSplash';
 import {ServiceTicker} from '@/components/sections/ServiceTicker';
 import {CompanyBand} from '@/components/sections/CompanyBand';
 import {Gallery} from '@/components/sections/Gallery';
@@ -57,6 +59,7 @@ export default async function HomePage({params}: Props) {
 
   return (
     <>
+      <IntroSplash locale={locale} copy={introSplash} video={videoIntro} />
       <Hero
         locale={locale}
         kicker={home.hero.kicker}
