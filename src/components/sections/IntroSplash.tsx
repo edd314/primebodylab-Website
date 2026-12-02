@@ -43,6 +43,10 @@ export function IntroSplash({
       exitedRef.current = true;
       setPhase('exiting');
       markIntroSeen(window.localStorage);
+      // Lets WelcomePopup (otherwise idle on first visit) start its own
+      // show-delay only once the intro is actually gone, instead of
+      // appearing the instant this overlay unmounts.
+      window.dispatchEvent(new Event('pbl:intro-dismissed'));
       window.setTimeout(() => setVisible(false), EXIT_MS);
     };
     exitRef.current = exit;
