@@ -7,6 +7,7 @@ import {videoIntro} from '@/content/videoIntro';
 import {getService} from '@/content/services';
 import {getCompanyRatePerMinute} from '@/lib/pricing';
 import {Hero} from '@/components/sections/Hero';
+import {LogoIntro} from '@/components/sections/LogoIntro';
 import {ServiceTicker} from '@/components/sections/ServiceTicker';
 import {CompanyBand} from '@/components/sections/CompanyBand';
 import {Gallery} from '@/components/sections/Gallery';
@@ -57,6 +58,7 @@ export default async function HomePage({params}: Props) {
 
   return (
     <>
+      <LogoIntro />
       <Hero
         locale={locale}
         kicker={home.hero.kicker}
