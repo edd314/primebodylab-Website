@@ -3,7 +3,6 @@
 import {useEffect, useState} from 'react';
 import {Link} from '@/i18n/navigation';
 import {welcomePopup} from '@/content/welcomePopup';
-import {hasSeenIntro} from '@/lib/introSplash';
 import type {Locale} from '@/content/schema';
 
 const STORAGE_KEY = 'pbl-welcome-popup-dismissed';
@@ -29,24 +28,8 @@ export function WelcomePopup({locale}: {locale: Locale}) {
   useEffect(() => {
     if (localStorage.getItem(STORAGE_KEY)) return;
 
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const startTimer = () => {
-      timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
-    };
-
-    // On a first visit the intro overlay is about to play; wait for it to
-    // finish rather than popping up behind/underneath it with no transition.
-    // On a repeat visit (intro already seen, or never shown) start as before.
-    if (hasSeenIntro(window.localStorage)) {
-      startTimer();
-    } else {
-      window.addEventListener('pbl:intro-dismissed', startTimer, {once: true});
-    }
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('pbl:intro-dismissed', startTimer);
-    };
+    const timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
