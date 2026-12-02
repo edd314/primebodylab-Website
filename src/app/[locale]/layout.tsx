@@ -6,6 +6,7 @@ import {Analytics} from '@vercel/analytics/next';
 import {routing} from '@/i18n/routing';
 import {bodyFont, displayFont} from '@/lib/fonts';
 import {Header} from '@/components/layout/Header';
+import {StickyHeader} from '@/components/layout/StickyHeader';
 import {Footer} from '@/components/layout/Footer';
 import {MobileContactBar} from '@/components/layout/MobileContactBar';
 import {PromoBanner} from '@/components/sections/PromoBanner';
@@ -68,7 +69,9 @@ export default async function LocaleLayout({children, params}: Props) {
         />
 
         <NextIntlClientProvider>
-          <Header locale={locale} />
+          <StickyHeader>
+            <Header locale={locale} />
+          </StickyHeader>
           <PromoBanner locale={locale} />
           <main className="pb-20 sm:pb-0">{children}</main>
           <Footer locale={locale} />
