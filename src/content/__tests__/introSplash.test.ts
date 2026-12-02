@@ -8,7 +8,7 @@ describe('introSplash content', () => {
     expect(introSplash.skipLabel.en).toBe('Skip');
   });
 
-  it('is flagged for German-copy approval', () => {
-    expect(pendingGermanReview).toContain('introSplash');
+  it('has had its German copy approved', () => {
+    expect(pendingGermanReview).not.toContain('introSplash');
   });
 });
