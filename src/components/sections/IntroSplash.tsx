@@ -63,6 +63,16 @@ export function IntroSplash({
   }, []);
 
   useEffect(() => {
+    if (!visible) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') exitRef.current();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [visible]);
+
+  useEffect(() => {
     if (!visible || reducedMotion) return;
 
     let frame = 0;
@@ -89,7 +99,9 @@ export function IntroSplash({
 
   return (
     <div
-      role="presentation"
+      role="dialog"
+      aria-modal="true"
+      aria-label="PrimeBodyLab"
       onClick={handleSkip}
       className={`fixed inset-0 z-[60] flex items-center justify-center overflow-hidden bg-ink transition-opacity duration-300 ${
         phase === 'exiting' ? 'opacity-0' : 'opacity-100'
@@ -114,7 +126,9 @@ export function IntroSplash({
           // image, since preloading several full srcsets stalled the e2e
           // suite badly in the past). This logo is tiny and still renders
           // fast lazily.
-          className="animate-[intro-logo-in_1s_ease-out] drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
+          className={`${
+            reducedMotion ? '' : 'animate-[intro-logo-in_1s_ease-out] '
+          }drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]`}
         />
       </div>
 
