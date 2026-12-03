@@ -6,22 +6,23 @@
 logo-only first-visit overlay (fade in → hold → fade out). Eddie liked it
 but wants two changes:
 
-1. Stretch the total runtime to 5 seconds.
+1. Stretch the total runtime to 7 seconds (originally 5s, then extended
+   further per Eddie's feedback after seeing the 5s version live).
 2. After the logo appears, have "PrimeBodyLab" and its slogan "Massage &
    Sports Recovery" fade in underneath it — the same brand text already
    shown in `Header.tsx`, not translated there either (it's an English
    tagline kept as-is on both the German and English sites), so no new
    `{de, en}` content fields are needed here either.
 
-## Timing (5s total)
+## Timing (7s total)
 
 | Phase | Duration | Cumulative |
 | --- | --- | --- |
 | Logo fades in | 0.8s | 0.8s |
 | Logo holds alone | 0.4s | 1.2s |
 | Text fades in underneath the logo | 0.6s | 1.8s |
-| Everything holds together | 2.2s | 4.0s |
-| Everything fades out together | 1.0s | 5.0s |
+| Everything holds together | 4.2s | 6.0s |
+| Everything fades out together | 1.0s | 7.0s |
 
 This replaces the current `ENTER_MS`/`HOLD_MS`/`EXIT_MS` = 800/600/600
 (≈2s) constants in `LogoIntro.tsx` with a timeline that has one additional

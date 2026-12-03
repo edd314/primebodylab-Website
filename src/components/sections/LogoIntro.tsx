@@ -7,11 +7,11 @@ import {hasSeenLogoIntro, markLogoIntroSeen} from '@/lib/logoIntro';
 const ENTER_MS = 800;
 const LOGO_ALONE_MS = 400;
 const TEXT_ENTER_MS = 600;
-const HOLD_MS = 2200;
+const HOLD_MS = 4200;
 const EXIT_MS = 1000;
 
 /**
- * First-visit-only. No skip control: at 5s it's a deliberate brand
+ * First-visit-only. No skip control: at 7s it's a deliberate brand
  * moment, not a long enough wait to need an escape hatch.
  */
 export function LogoIntro() {
