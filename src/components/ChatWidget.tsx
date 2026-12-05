@@ -102,7 +102,7 @@ export function ChatWidget({locale}: {locale: Locale}) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (screen?.type === 'quiz') panelRef.current?.focus();
+    if (screen) panelRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, step.type, step.type === 'question' ? step.questionId : undefined]);
 
