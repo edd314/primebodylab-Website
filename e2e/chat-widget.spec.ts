@@ -78,3 +78,23 @@ test('Escape closes the widget from the menu screen', async ({page}) => {
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('chat-widget-panel')).not.toBeVisible();
 });
+
+test('the FAQ list shows a curated question, its answer, and a WhatsApp fallback', async ({page}) => {
+  await page.goto('/');
+
+  await page.getByTestId('chat-widget-bubble').click();
+  await page.getByTestId('chat-menu-faq').click();
+
+  await expect(page.getByTestId('chat-faq-list')).toBeVisible();
+  await page.getByTestId('chat-faq-item').filter({hasText: 'Stornierungsrichtlinie'}).click();
+
+  await expect(page.getByTestId('chat-faq-answer')).toContainText('24 Stunden');
+  await expect(page.getByText('Deine Frage war nicht dabei?')).toBeVisible();
+
+  const panel = page.getByTestId('chat-widget-panel');
+  await panel.getByRole('button', {name: 'Zurück'}).click();
+  await expect(page.getByTestId('chat-faq-list')).toBeVisible();
+
+  await panel.getByRole('button', {name: 'Zurück'}).click();
+  await expect(page.getByTestId('chat-menu-find-service')).toBeVisible();
+});

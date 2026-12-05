@@ -2,7 +2,8 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {Link} from '@/i18n/navigation';
-import {chatWidget} from '@/content/chatWidget';
+import {chatWidget, getChatbotFaqs} from '@/content/chatWidget';
+import {site} from '@/content/site';
 import {
   getNextStep,
   SERVICE_FINDER_OPEN_EVENT,
@@ -171,6 +172,22 @@ export function ChatWidget({locale}: {locale: Locale}) {
                 )}
               </>
             )}
+
+            {screen.type === 'faq-list' && (
+              <FaqListScreen
+                locale={locale}
+                onSelect={(faqId) => setScreen({type: 'faq-answer', faqId})}
+                onBack={() => setScreen({type: 'menu'})}
+              />
+            )}
+
+            {screen.type === 'faq-answer' && (
+              <FaqAnswerScreen
+                locale={locale}
+                faqId={screen.faqId}
+                onBack={() => setScreen({type: 'faq-list'})}
+              />
+            )}
           </div>
         </div>
       )}
@@ -232,6 +249,98 @@ function MenuScreen({
           {chatWidget.menuTalkLabel[locale]}
         </button>
       </div>
+    </div>
+  );
+}
+
+function FaqListScreen({
+  locale,
+  onSelect,
+  onBack,
+}: {
+  locale: Locale;
+  onSelect: (faqId: string) => void;
+  onBack: () => void;
+}) {
+  const faqs = getChatbotFaqs();
+
+  return (
+    <div data-testid="chat-faq-list">
+      <h2 id="chat-widget-heading" className="font-display text-2xl text-balance">
+        {chatWidget.faqListHeading[locale]}
+      </h2>
+
+      <div className="mt-5 flex flex-col gap-3">
+        {faqs.map((faq) => (
+          <button
+            key={faq.id}
+            type="button"
+            data-testid="chat-faq-item"
+            onClick={() => onSelect(faq.id)}
+            className="rounded-full border border-line px-5 py-3 text-left text-sm transition-colors hover:border-sage hover:text-sage"
+          >
+            {faq.question[locale]}
+          </button>
+        ))}
+      </div>
+
+      <Link
+        href="/faq"
+        className="mt-5 inline-block text-xs text-muted underline-offset-2 hover:underline"
+      >
+        {chatWidget.faqSeeAllLabel[locale]}
+      </Link>
+
+      <button
+        type="button"
+        onClick={onBack}
+        className="mt-4 block w-full text-center text-xs text-muted underline-offset-2 hover:underline"
+      >
+        {chatWidget.backLabel[locale]}
+      </button>
+    </div>
+  );
+}
+
+function FaqAnswerScreen({
+  locale,
+  faqId,
+  onBack,
+}: {
+  locale: Locale;
+  faqId: string;
+  onBack: () => void;
+}) {
+  const faq = getChatbotFaqs().find((item) => item.id === faqId)!;
+
+  return (
+    <div data-testid="chat-faq-answer">
+      <h2 id="chat-widget-heading" className="font-display text-xl text-balance">
+        {faq.question[locale]}
+      </h2>
+      <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-muted">
+        {faq.answer[locale]}
+      </p>
+
+      <div className="mt-6 border-t border-line pt-5 text-center">
+        <p className="text-xs text-muted">{chatWidget.faqStillNeedHelp[locale]}</p>
+        <a
+          href={site.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block rounded-full border border-forest px-6 py-2.5 text-sm text-sage transition-colors hover:bg-forest hover:text-bone"
+        >
+          WhatsApp
+        </a>
+      </div>
+
+      <button
+        type="button"
+        onClick={onBack}
+        className="mt-4 block w-full text-center text-xs text-muted underline-offset-2 hover:underline"
+      >
+        {chatWidget.backLabel[locale]}
+      </button>
     </div>
   );
 }
