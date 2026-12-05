@@ -998,13 +998,16 @@ test('the FAQ list shows a curated question, its answer, and a WhatsApp fallback
   await expect(page.getByTestId('chat-faq-answer')).toContainText('24 Stunden');
   await expect(page.getByText('Deine Frage war nicht dabei?')).toBeVisible();
 
-  await page.getByText('Zurück').click();
+  const panel = page.getByTestId('chat-widget-panel');
+  await panel.getByRole('button', {name: 'Zurück'}).click();
   await expect(page.getByTestId('chat-faq-list')).toBeVisible();
 
-  await page.getByText('Zurück').click();
+  await panel.getByRole('button', {name: 'Zurück'}).click();
   await expect(page.getByTestId('chat-menu-find-service')).toBeVisible();
 });
 ```
+
+(`page.getByText('Zurück')` is ambiguous on this page — other German copy contains the substring "zurück" in longer words, e.g. "...zurückzugewinnen" in a FAQ answer — so these back-button clicks are scoped to the dialog panel and matched by button role, the fix Task 3 already needed for its own "Zurück" assertions.)
 
 - [ ] **Step 2: Run it to confirm it fails**
 
@@ -1186,7 +1189,7 @@ test('Talk to Eddie shows working call and WhatsApp links', async ({page}) => {
   const whatsapp = page.getByTestId('chat-talk-whatsapp');
   await expect(whatsapp).toHaveAttribute('href', 'https://wa.me/4917628932107');
 
-  await page.getByText('Zurück').click();
+  await page.getByTestId('chat-widget-panel').getByRole('button', {name: 'Zurück'}).click();
   await expect(page.getByTestId('chat-menu-find-service')).toBeVisible();
 });
 ```
