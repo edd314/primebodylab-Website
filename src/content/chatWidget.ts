@@ -1,19 +1,22 @@
 import {serviceFinderContentSchema} from './schema';
+import {faqs} from './faqs';
 
 /**
- * Content for the Service Finder quiz widget (src/components/ServiceFinderWidget.tsx).
- * German copy here is our translation, pending Eddie's approval — see review.json.
+ * Content for the floating chat widget (src/components/ChatWidget.tsx) —
+ * both the original quiz and the newer menu/FAQ/talk screens built around
+ * it. German copy here is our translation, pending Eddie's approval — see
+ * review.json.
  *
  * `results` gives a one-line "why this fits" summary per service slug, keyed
  * to the real slugs in src/content/services.ts (checked by
- * src/content/__tests__/serviceFinder.test.ts). The "Not sure" path doesn't
+ * src/content/__tests__/chatWidget.test.ts). The "Not sure" path doesn't
  * use `results` at all — it uses `fallbackHeading`/`fallbackBody` instead,
  * since it isn't recommending a specific service.
  */
-export const serviceFinder = serviceFinderContentSchema.parse({
+export const chatWidget = serviceFinderContentSchema.parse({
   bubbleLabel: {
-    de: 'Welche Leistung passt zu mir?',
-    en: 'Which service fits me?',
+    de: 'Chat mit uns',
+    en: 'Chat with us',
   },
   panelHeading: {
     de: 'Finde deine passende Leistung',
@@ -151,4 +154,77 @@ export const serviceFinder = serviceFinderContentSchema.parse({
     de: 'Neu starten',
     en: 'Start over',
   },
+  menuHeading: {
+    de: 'Hallo, ich helfe dir gerne!',
+    en: "Hi, I'm here to help!",
+  },
+  menuGreeting: {
+    de: 'Wobei kann ich dir heute helfen?',
+    en: 'What can I help you with today?',
+  },
+  menuFindServiceLabel: {
+    de: 'Passende Leistung finden',
+    en: 'Find my service',
+  },
+  menuFaqLabel: {
+    de: 'Häufige Fragen',
+    en: 'Common questions',
+  },
+  menuTalkLabel: {
+    de: 'Mit Eddie sprechen',
+    en: 'Talk to Eddie',
+  },
+  faqListHeading: {
+    de: 'Häufige Fragen',
+    en: 'Common questions',
+  },
+  faqStillNeedHelp: {
+    de: 'Deine Frage war nicht dabei? Schreib Eddie direkt auf WhatsApp.',
+    en: "Didn't find your answer? Message Eddie directly on WhatsApp.",
+  },
+  faqSeeAllLabel: {
+    de: 'Alle FAQs ansehen',
+    en: 'See all FAQs',
+  },
+  talkHeading: {
+    de: 'Direkt mit Eddie sprechen',
+    en: 'Talk to Eddie directly',
+  },
+  talkCallLabel: {
+    de: 'Anrufen',
+    en: 'Call',
+  },
+  talkWhatsappLabel: {
+    de: 'WhatsApp',
+    en: 'WhatsApp',
+  },
 });
+
+/**
+ * The questions a first-time visitor is most likely to ask before booking.
+ * Deeper coaching-specific FAQs (nutrition, injuries, results timeline,
+ * etc.) are left on the full /faq page only — see
+ * src/content/__tests__/chatWidget.test.ts for the guard that keeps every
+ * id here resolvable in faqs.ts.
+ */
+export const CHATBOT_FAQ_IDS = [
+  'walk-ins',
+  'cancellation',
+  'gift-vouchers',
+  'insurance',
+  'what-to-wear',
+  'session-length',
+  'preparation',
+  'non-athletes',
+] as const;
+
+export function getChatbotFaqs() {
+  const allItems = faqs.flatMap((group) => group.items);
+  return CHATBOT_FAQ_IDS.map((id) => {
+    const item = allItems.find((candidate) => candidate.id === id);
+    if (!item) {
+      throw new Error(`chatWidget: FAQ id "${id}" not found in faqs.ts`);
+    }
+    return item;
+  });
+}

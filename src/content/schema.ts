@@ -203,6 +203,17 @@ export const serviceFinderContentSchema = z.object({
   bookLabel: localizedText,
   backLabel: localizedText,
   restartLabel: localizedText,
+  menuHeading: localizedText,
+  menuGreeting: localizedText,
+  menuFindServiceLabel: localizedText,
+  menuFaqLabel: localizedText,
+  menuTalkLabel: localizedText,
+  faqListHeading: localizedText,
+  faqStillNeedHelp: localizedText,
+  faqSeeAllLabel: localizedText,
+  talkHeading: localizedText,
+  talkCallLabel: localizedText,
+  talkWhatsappLabel: localizedText,
 });
 
 export type ServiceFinderContent = z.infer<typeof serviceFinderContentSchema>;
