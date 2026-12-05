@@ -28,39 +28,50 @@ const OPEN_EVENT = SERVICE_FINDER_OPEN_EVENT;
  * dispatched by ServiceFinderPrompt on /leistungen) resets to question one —
  * there is no persisted state, by design.
  */
+type ChatScreen =
+  | {type: 'menu'}
+  | {type: 'quiz'}
+  | {type: 'faq-list'}
+  | {type: 'faq-answer'; faqId: string}
+  | {type: 'talk'};
+
 export function ChatWidget({locale}: {locale: Locale}) {
-  const [open, setOpen] = useState(false);
+  const [screen, setScreen] = useState<ChatScreen | null>(null);
   const [answers, setAnswers] = useState<ServiceFinderAnswers>({});
   const [history, setHistory] = useState<Array<keyof ServiceFinderAnswers>>([]);
 
   useEffect(() => {
-    function launch() {
+    function launchQuiz() {
       setAnswers({});
       setHistory([]);
-      setOpen(true);
+      setScreen({type: 'quiz'});
     }
-    window.addEventListener(OPEN_EVENT, launch);
-    return () => window.removeEventListener(OPEN_EVENT, launch);
+    window.addEventListener(OPEN_EVENT, launchQuiz);
+    return () => window.removeEventListener(OPEN_EVENT, launchQuiz);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!screen) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') close();
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [screen]);
 
   function close() {
-    setOpen(false);
+    setScreen(null);
   }
 
-  function launch() {
+  function openMenu() {
+    setScreen({type: 'menu'});
+  }
+
+  function launchQuiz() {
     setAnswers({});
     setHistory([]);
-    setOpen(true);
+    setScreen({type: 'quiz'});
   }
 
   function answer(questionId: keyof ServiceFinderAnswers, optionId: string) {
@@ -78,7 +89,9 @@ export function ChatWidget({locale}: {locale: Locale}) {
           delete copy[last];
           return copy;
         });
+        return next;
       }
+      setScreen({type: 'menu'});
       return next;
     });
   }
@@ -88,32 +101,34 @@ export function ChatWidget({locale}: {locale: Locale}) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (open) panelRef.current?.focus();
+    if (screen?.type === 'quiz') panelRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, step.type, step.type === 'question' ? step.questionId : undefined]);
+  }, [screen, step.type, step.type === 'question' ? step.questionId : undefined]);
 
   return (
     <>
       <button
         type="button"
-        data-testid="service-finder-bubble"
-        onClick={launch}
+        data-testid="chat-widget-bubble"
+        onClick={openMenu}
         aria-label={chatWidget.bubbleLabel[locale]}
-        className="fixed right-4 bottom-20 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-forest text-2xl text-bone shadow-lg transition-opacity hover:opacity-90 sm:right-6 sm:bottom-6"
+        className="fixed right-4 bottom-20 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-forest text-bone shadow-lg transition-opacity hover:opacity-90 sm:right-6 sm:bottom-6"
       >
-        ?
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-6 w-6">
+          <path d="M12 2C6.48 2 2 5.94 2 10.75c0 2.57 1.33 4.87 3.42 6.45-.07.74-.33 2.04-1.23 3.5a.5.5 0 00.6.75c1.98-.72 3.36-1.6 4.17-2.22.96.26 1.98.42 3.04.42 5.52 0 10-3.94 10-8.75S17.52 2 12 2z" />
+        </svg>
       </button>
 
-      {open && (
+      {screen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="service-finder-heading"
+          aria-labelledby="chat-widget-heading"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-6"
           onClick={(e) => e.target === e.currentTarget && close()}
         >
           <div
-            data-testid="service-finder-panel"
+            data-testid="chat-widget-panel"
             ref={panelRef}
             tabIndex={-1}
             className="relative max-h-[85vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-7 motion-reduce:transition-none"
@@ -127,31 +142,97 @@ export function ChatWidget({locale}: {locale: Locale}) {
               ✕
             </button>
 
-            <h2 id="service-finder-heading" className="font-display text-2xl text-balance">
-              {chatWidget.panelHeading[locale]}
-            </h2>
+            {screen.type === 'menu' && (
+              <MenuScreen locale={locale} onFindService={launchQuiz} onFaq={() => setScreen({type: 'faq-list'})} onTalk={() => setScreen({type: 'talk'})} onClose={close} />
+            )}
 
-            {step.type === 'question' ? (
-              <QuestionStep
-                questionId={step.questionId}
-                locale={locale}
-                canGoBack={history.length > 0}
-                onAnswer={answer}
-                onBack={goBack}
-              />
-            ) : (
-              <ResultStep
-                result={step.result}
-                locale={locale}
-                answers={answers}
-                onRestart={launch}
-                onClose={close}
-              />
+            {screen.type === 'quiz' && (
+              <>
+                <h2 id="chat-widget-heading" className="font-display text-2xl text-balance">
+                  {chatWidget.panelHeading[locale]}
+                </h2>
+
+                {step.type === 'question' ? (
+                  <QuestionStep
+                    questionId={step.questionId}
+                    locale={locale}
+                    canGoBack={true}
+                    onAnswer={answer}
+                    onBack={goBack}
+                  />
+                ) : (
+                  <ResultStep
+                    result={step.result}
+                    locale={locale}
+                    answers={answers}
+                    onRestart={launchQuiz}
+                    onClose={close}
+                  />
+                )}
+              </>
             )}
           </div>
         </div>
       )}
     </>
+  );
+}
+
+function MenuScreen({
+  locale,
+  onFindService,
+  onFaq,
+  onTalk,
+  onClose,
+}: {
+  locale: Locale;
+  onFindService: () => void;
+  onFaq: () => void;
+  onTalk: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div>
+      <h2 id="chat-widget-heading" className="font-display text-2xl text-balance">
+        {chatWidget.menuHeading[locale]}
+      </h2>
+      <p className="mt-2 text-sm text-muted">{chatWidget.menuGreeting[locale]}</p>
+
+      <div className="mt-5 flex flex-col gap-3">
+        <button
+          type="button"
+          data-testid="chat-menu-find-service"
+          onClick={onFindService}
+          className="rounded-full border border-line px-5 py-3 text-left text-sm transition-colors hover:border-sage hover:text-sage"
+        >
+          {chatWidget.menuFindServiceLabel[locale]}
+        </button>
+        <button
+          type="button"
+          data-testid="chat-menu-faq"
+          onClick={onFaq}
+          className="rounded-full border border-line px-5 py-3 text-left text-sm transition-colors hover:border-sage hover:text-sage"
+        >
+          {chatWidget.menuFaqLabel[locale]}
+        </button>
+        <Link
+          href="/book"
+          data-testid="chat-menu-book"
+          onClick={onClose}
+          className="rounded-full border border-line px-5 py-3 text-left text-sm transition-colors hover:border-sage hover:text-sage"
+        >
+          {chatWidget.bookLabel[locale]}
+        </Link>
+        <button
+          type="button"
+          data-testid="chat-menu-talk"
+          onClick={onTalk}
+          className="rounded-full border border-line px-5 py-3 text-left text-sm transition-colors hover:border-sage hover:text-sage"
+        >
+          {chatWidget.menuTalkLabel[locale]}
+        </button>
+      </div>
+    </div>
   );
 }
 
