@@ -188,6 +188,10 @@ export function ChatWidget({locale}: {locale: Locale}) {
                 onBack={() => setScreen({type: 'faq-list'})}
               />
             )}
+
+            {screen.type === 'talk' && (
+              <TalkScreen locale={locale} onBack={() => setScreen({type: 'menu'})} />
+            )}
           </div>
         </div>
       )}
@@ -338,6 +342,43 @@ function FaqAnswerScreen({
         type="button"
         onClick={onBack}
         className="mt-4 block w-full text-center text-xs text-muted underline-offset-2 hover:underline"
+      >
+        {chatWidget.backLabel[locale]}
+      </button>
+    </div>
+  );
+}
+
+function TalkScreen({locale, onBack}: {locale: Locale; onBack: () => void}) {
+  return (
+    <div>
+      <h2 id="chat-widget-heading" className="font-display text-2xl text-balance">
+        {chatWidget.talkHeading[locale]}
+      </h2>
+
+      <div className="mt-5 flex flex-col gap-3">
+        <a
+          href={site.phoneHref}
+          data-testid="chat-talk-call"
+          className="rounded-full bg-forest px-7 py-3 text-center text-sm font-medium text-bone transition-opacity hover:opacity-90"
+        >
+          {chatWidget.talkCallLabel[locale]}
+        </a>
+        <a
+          href={site.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="chat-talk-whatsapp"
+          className="rounded-full border border-forest px-7 py-3 text-center text-sm text-sage transition-colors hover:bg-forest hover:text-bone"
+        >
+          {chatWidget.talkWhatsappLabel[locale]}
+        </a>
+      </div>
+
+      <button
+        type="button"
+        onClick={onBack}
+        className="mt-5 block w-full text-center text-xs text-muted underline-offset-2 hover:underline"
       >
         {chatWidget.backLabel[locale]}
       </button>

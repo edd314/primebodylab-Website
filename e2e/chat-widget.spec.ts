@@ -98,3 +98,19 @@ test('the FAQ list shows a curated question, its answer, and a WhatsApp fallback
   await panel.getByRole('button', {name: 'Zurück'}).click();
   await expect(page.getByTestId('chat-menu-find-service')).toBeVisible();
 });
+
+test('Talk to Eddie shows working call and WhatsApp links', async ({page}) => {
+  await page.goto('/');
+
+  await page.getByTestId('chat-widget-bubble').click();
+  await page.getByTestId('chat-menu-talk').click();
+
+  const call = page.getByTestId('chat-talk-call');
+  await expect(call).toHaveAttribute('href', 'tel:+4917628932107');
+
+  const whatsapp = page.getByTestId('chat-talk-whatsapp');
+  await expect(whatsapp).toHaveAttribute('href', 'https://wa.me/4917628932107');
+
+  await page.getByTestId('chat-widget-panel').getByRole('button', {name: 'Zurück'}).click();
+  await expect(page.getByTestId('chat-menu-find-service')).toBeVisible();
+});
