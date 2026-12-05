@@ -1,7 +1,7 @@
 'use client';
 
 import type {Locale} from '@/content/schema';
-import {serviceFinder} from '@/content/serviceFinder';
+import {chatWidget} from '@/content/chatWidget';
 import {SERVICE_FINDER_OPEN_EVENT} from '@/lib/serviceFinder';
 
 /**
@@ -16,7 +16,7 @@ export function ServiceFinderPrompt({locale}: {locale: Locale}) {
       onClick={() => window.dispatchEvent(new CustomEvent(SERVICE_FINDER_OPEN_EVENT))}
       className="mt-4 text-sm text-sage underline-offset-2 hover:underline"
     >
-      {serviceFinder.promptLabel[locale]}
+      {chatWidget.promptLabel[locale]}
     </button>
   );
 }

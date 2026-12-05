@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {Link} from '@/i18n/navigation';
-import {serviceFinder} from '@/content/serviceFinder';
+import {chatWidget} from '@/content/chatWidget';
 import {
   getNextStep,
   SERVICE_FINDER_OPEN_EVENT,
@@ -28,7 +28,7 @@ const OPEN_EVENT = SERVICE_FINDER_OPEN_EVENT;
  * dispatched by ServiceFinderPrompt on /leistungen) resets to question one —
  * there is no persisted state, by design.
  */
-export function ServiceFinderWidget({locale}: {locale: Locale}) {
+export function ChatWidget({locale}: {locale: Locale}) {
   const [open, setOpen] = useState(false);
   const [answers, setAnswers] = useState<ServiceFinderAnswers>({});
   const [history, setHistory] = useState<Array<keyof ServiceFinderAnswers>>([]);
@@ -98,7 +98,7 @@ export function ServiceFinderWidget({locale}: {locale: Locale}) {
         type="button"
         data-testid="service-finder-bubble"
         onClick={launch}
-        aria-label={serviceFinder.bubbleLabel[locale]}
+        aria-label={chatWidget.bubbleLabel[locale]}
         className="fixed right-4 bottom-20 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-forest text-2xl text-bone shadow-lg transition-opacity hover:opacity-90 sm:right-6 sm:bottom-6"
       >
         ?
@@ -128,7 +128,7 @@ export function ServiceFinderWidget({locale}: {locale: Locale}) {
             </button>
 
             <h2 id="service-finder-heading" className="font-display text-2xl text-balance">
-              {serviceFinder.panelHeading[locale]}
+              {chatWidget.panelHeading[locale]}
             </h2>
 
             {step.type === 'question' ? (
@@ -168,7 +168,7 @@ function QuestionStep({
   onAnswer: (questionId: keyof ServiceFinderAnswers, optionId: string) => void;
   onBack: () => void;
 }) {
-  const question = serviceFinder.questions.find((q) => q.id === questionId)!;
+  const question = chatWidget.questions.find((q) => q.id === questionId)!;
 
   return (
     <div className="mt-5">
@@ -194,7 +194,7 @@ function QuestionStep({
           onClick={onBack}
           className="mt-5 text-xs text-muted underline-offset-2 hover:underline"
         >
-          {serviceFinder.backLabel[locale]}
+          {chatWidget.backLabel[locale]}
         </button>
       )}
     </div>
@@ -220,15 +220,15 @@ function ResultStep({
       onClick={onClose}
       className="mt-4 inline-block rounded-full border border-forest px-6 py-2.5 text-sm text-sage transition-colors hover:bg-forest hover:text-bone"
     >
-      {serviceFinder.fallbackCta[locale]}
+      {chatWidget.fallbackCta[locale]}
     </Link>
   );
 
   if (result.kind === 'strategy-session') {
     return (
       <div className="mt-5 text-center">
-        <p className="font-display text-xl">{serviceFinder.fallbackHeading[locale]}</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted">{serviceFinder.fallbackBody[locale]}</p>
+        <p className="font-display text-xl">{chatWidget.fallbackHeading[locale]}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{chatWidget.fallbackBody[locale]}</p>
         {strategySessionLink}
         <RestartButton locale={locale} onRestart={onRestart} />
       </div>
@@ -236,7 +236,7 @@ function ResultStep({
   }
 
   const service = getService(result.slug)!;
-  const summary = serviceFinder.results.find((r) => r.id === result.slug)!.summary[locale];
+  const summary = chatWidget.results.find((r) => r.id === result.slug)!.summary[locale];
   const startingPrice = getFromPrice(service);
   const packages = getPackagesForService(service);
 
@@ -258,7 +258,7 @@ function ResultStep({
         onClick={onClose}
         className="mt-5 inline-block rounded-full bg-forest px-7 py-3 text-sm font-medium text-bone transition-opacity hover:opacity-90"
       >
-        {serviceFinder.bookLabel[locale]}
+        {chatWidget.bookLabel[locale]}
       </Link>
 
       {packages.length > 0 && answers.frequency === 'regular' && (
@@ -281,7 +281,7 @@ function RestartButton({locale, onRestart}: {locale: Locale; onRestart: () => vo
       onClick={onRestart}
       className="mt-4 block w-full text-center text-xs text-muted underline-offset-2 hover:underline"
     >
-      {serviceFinder.restartLabel[locale]}
+      {chatWidget.restartLabel[locale]}
     </button>
   );
 }
