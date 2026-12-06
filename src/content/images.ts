@@ -109,6 +109,19 @@ export const images = {
     focus: 'center 15%',
   }),
 
+  coachingBooking: imageSchema.parse({
+    src: '/images/eddie-coaching-booking.jpg',
+    alt: {
+      de: 'Eddie im Fitnessstudio',
+      en: 'Eddie at the gym',
+    },
+    placeholder: false,
+    // Source photo is a tall, centered full-body mirror shot with empty
+    // floor/equipment above and below; biasing down slightly keeps the
+    // figure centered on the booking page's wide 16:9 crop.
+    focus: 'center 55%',
+  }),
+
   bundle: imageSchema.parse({
     src: '/images/eddie-bundle-assisted-stretch.jpg',
     alt: {
