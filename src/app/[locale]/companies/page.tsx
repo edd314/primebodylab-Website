@@ -5,6 +5,8 @@ import {getService} from '@/content/services';
 import {getCompanyRatePerMinute} from '@/lib/pricing';
 import {CompanyRequestForm} from '@/components/sections/CompanyRequestForm';
 import {buildMetadata} from '@/lib/metadata';
+import {localAreas} from '@/content/localAreas';
+import {Link} from '@/i18n/navigation';
 import type {Metadata} from 'next';
 import type {Locale} from '@/content/schema';
 
@@ -56,6 +58,24 @@ export default async function CompaniesPage({params}: Props) {
           ratePerMinute={companyRatePerMinute}
           whatsappBaseUrl={site.whatsapp}
         />
+      </div>
+
+      <div className="mt-16 border-t border-line pt-8">
+        <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
+          {locale === 'de' ? 'Auch verfügbar in' : 'Also available in'}
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {localAreas.map((area) => (
+            <li key={area.slug}>
+              <Link
+                href={{pathname: '/mobile-massage/[area]', params: {area: area.slug}}}
+                className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-sage"
+              >
+                {area.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

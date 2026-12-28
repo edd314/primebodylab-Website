@@ -28,6 +28,7 @@ export const routing = defineRouting({
     '/vouchers': {de: '/gutscheine', en: '/vouchers'},
     '/companies': {de: '/firmen-angebot', en: '/companies'},
     '/munich': {de: '/muenchen', en: '/munich'},
+    '/mobile-massage/[area]': {de: '/mobile-massage/[area]', en: '/mobile-massage/[area]'},
     '/faq': {de: '/faq', en: '/faq'},
     '/imprint': {de: '/impressum', en: '/imprint'},
     '/privacy': {de: '/datenschutz', en: '/privacy'},

@@ -2,6 +2,7 @@ import type {MetadataRoute} from 'next';
 import {getPathname} from '@/i18n/navigation';
 import {routing} from '@/i18n/routing';
 import {services} from '@/content/services';
+import {localAreas} from '@/content/localAreas';
 import {SITE_URL} from '@/lib/metadata';
 
 type Href = Parameters<typeof getPathname>[0]['href'];
@@ -25,7 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     params: {slug: service.slug},
   }));
 
-  return [...staticHrefs, ...serviceHrefs].map((href) => ({
+  const localAreaHrefs: Href[] = localAreas.map((area) => ({
+    pathname: '/mobile-massage/[area]' as const,
+    params: {area: area.slug},
+  }));
+
+  return [...staticHrefs, ...serviceHrefs, ...localAreaHrefs].map((href) => ({
     url: SITE_URL + getPathname({locale: routing.defaultLocale, href}),
     lastModified: new Date(),
     alternates: {

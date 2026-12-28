@@ -86,6 +86,30 @@ export const munichServiceSchema = z.object({
 export type MunichService = z.infer<typeof munichServiceSchema>;
 
 /**
+ * One district-targeted mobile-massage landing page (e.g. Bogenhausen,
+ * Nymphenburg). `name` is a place name, not localized — same spelling in
+ * both languages, like `site.serviceArea`.
+ */
+export const localAreaSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1),
+  metaTitle: localizedText,
+  metaDescription: localizedText,
+  headline: localizedText,
+  intro: localizedText,
+  /**
+   * Shown only for districts far enough outside the core radius that a
+   * travel surcharge applies. The calculator doesn't add this to the
+   * quoted price yet — `computeCompanyQuote` has no travel-cost input — so
+   * this is a plain disclosure note, not a calculated figure, until that's
+   * built.
+   */
+  travelNote: localizedText.optional(),
+});
+
+export type LocalArea = z.infer<typeof localAreaSchema>;
+
+/**
  * `placeholder: true` means this is stock imagery standing in until Eddie's own
  * photography arrives. It makes the site render a small visible chip on the
  * image, so nobody mistakes stock for his studio. Set it to false when the real
