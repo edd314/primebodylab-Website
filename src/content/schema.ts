@@ -195,6 +195,20 @@ export const welcomePopupSchema = z.object({
 
 export type WelcomePopupContent = z.infer<typeof welcomePopupSchema>;
 
+/**
+ * Only shown when GA4 tracking is actually configured (see
+ * `src/components/CookieConsentBanner.tsx`) — the site otherwise ships no
+ * tracking cookies and deliberately has no banner at all.
+ */
+export const cookieConsentSchema = z.object({
+  heading: localizedText,
+  body: localizedText,
+  acceptLabel: localizedText,
+  declineLabel: localizedText,
+});
+
+export type CookieConsentContent = z.infer<typeof cookieConsentSchema>;
+
 export const serviceFinderOptionSchema = z.object({
   id: z.string().min(1),
   label: localizedText,

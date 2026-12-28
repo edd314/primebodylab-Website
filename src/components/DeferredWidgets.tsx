@@ -18,12 +18,17 @@ const ChatWidget = dynamic(
   () => import('@/components/ChatWidget').then((m) => m.ChatWidget),
   {ssr: false},
 );
+const CookieConsentBanner = dynamic(
+  () => import('@/components/CookieConsentBanner').then((m) => m.CookieConsentBanner),
+  {ssr: false},
+);
 
 export function DeferredWidgets({locale}: {locale: Locale}) {
   return (
     <>
       <WelcomePopup locale={locale} />
       <ChatWidget locale={locale} />
+      <CookieConsentBanner locale={locale} />
     </>
   );
 }
