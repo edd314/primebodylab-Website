@@ -37,8 +37,8 @@ const data: VideoIntro[] = [
       en: "Mobility you can't reach on your own",
     },
     body: {
-      de: 'Eddie führt dich durch Dehnungen für Hüfte und Beine, die tiefer gehen, als du es allein schaffen würdest.',
-      en: 'Eddie guides you through hip and leg stretches that go deeper than you could reach alone.',
+      de: 'Ich führe dich durch Dehnungen für Hüfte und Beine, die tiefer gehen, als du es allein schaffen würdest.',
+      en: 'I guide you through hip and leg stretches that go deeper than you could reach alone.',
     },
     playLabel: {
       de: 'Video abspielen',
