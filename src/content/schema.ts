@@ -125,7 +125,21 @@ export const imageSchema = z.object({
 
 export type SiteImage = z.infer<typeof imageSchema>;
 
-export type GalleryItem = {kind: 'image'} & SiteImage;
+/**
+ * A short, always-muted ambient loop for the homepage gallery strip — plays
+ * automatically and silently as the visitor swipes past, unlike
+ * `videoIntroSchema`'s tap-to-play clip with real audio.
+ */
+export const videoClipSchema = z.object({
+  kind: z.literal('video'),
+  src: z.string().startsWith('/videos/'),
+  poster: z.string().startsWith('/images/'),
+  alt: localizedText,
+});
+
+export type VideoClip = z.infer<typeof videoClipSchema>;
+
+export type GalleryItem = ({kind: 'image'} & SiteImage) | VideoClip;
 
 /**
  * The homepage "watch a session" moment — a tap-to-play clip with real

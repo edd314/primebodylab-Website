@@ -1,15 +1,15 @@
-import {imageSchema, type GalleryItem} from './schema';
+import {imageSchema, videoClipSchema, type GalleryItem} from './schema';
 
 /**
  * Homepage "behind the scenes" gallery — candid session/studio photos and
- * (soon) a short ambient clip, no captions.
+ * ambient clips, no captions.
  *
  * To add a photo: push `{kind: 'image', ...}` with a real `src` in
  * public/images/ and `placeholder: false`, same pattern as `images.ts`.
  *
- * To add the video: drop the file in public/videos/, set its `src` below
- * (replacing `null`), and add a `poster` (a still frame in public/images/)
- * so there's something to show before it plays.
+ * To add a video: push `videoClipSchema.parse({kind: 'video', ...})` with
+ * the clip in public/videos/ and a `poster` (a still frame in
+ * public/images/) so there's something to show before it plays.
  */
 export const gallery: GalleryItem[] = [
   {
@@ -34,7 +34,7 @@ export const gallery: GalleryItem[] = [
   {
     kind: 'image',
     ...imageSchema.parse({
-      src: '/images/eddie-wellness-massage-detail.jpg',
+      src: '/images/gallery-18.jpg',
       alt: {
         de: 'Eddie bei einer Nackenbehandlung im Studio',
         en: 'Eddie treating a client’s neck in the studio',
@@ -43,25 +43,14 @@ export const gallery: GalleryItem[] = [
     }),
   },
   {
-    kind: 'image',
-    ...imageSchema.parse({
-      src: '/images/eddie-bundle-massage.png',
+    ...videoClipSchema.parse({
+      kind: 'video',
+      src: '/videos/gallery-session-clip.mp4',
+      poster: '/images/gallery-session-clip-poster.jpg',
       alt: {
-        de: 'Eddie bei einer Bein- und Wadenbehandlung',
-        en: 'Eddie treating a client’s calf and leg',
+        de: 'Eddie beim assistierten Dehnen eines Klienten im Studio',
+        en: 'Eddie performing an assisted stretch on a client in the studio',
       },
-      placeholder: false,
-    }),
-  },
-  {
-    kind: 'image',
-    ...imageSchema.parse({
-      src: '/images/eddie-wellness-massage.png',
-      alt: {
-        de: 'Eddie bei einer Wellness & Recovery Massage',
-        en: 'Eddie performing a Wellness & Recovery Massage',
-      },
-      placeholder: false,
     }),
   },
   {

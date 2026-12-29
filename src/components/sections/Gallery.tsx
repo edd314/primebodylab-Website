@@ -46,17 +46,36 @@ export function Gallery({locale}: {locale: Locale}) {
         ref={trackRef}
         className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {gallery.map((item, index) => (
-          <Figure
-            key={index}
-            image={item}
-            locale={locale}
-            data-testid="gallery-slide"
-            className={SLIDE_CLASS}
-            sizes="(min-width: 1024px) 28vw, (min-width: 640px) 42vw, 78vw"
-            priority={false}
-          />
-        ))}
+        {gallery.map((item, index) =>
+          item.kind === 'video' ? (
+            <div
+              key={index}
+              data-testid="gallery-slide"
+              className={`relative bg-line ${SLIDE_CLASS}`}
+            >
+              <video
+                src={item.src}
+                poster={item.poster}
+                aria-label={item.alt[locale]}
+                className="h-full w-full object-cover"
+                muted
+                autoPlay
+                loop
+                playsInline
+              />
+            </div>
+          ) : (
+            <Figure
+              key={index}
+              image={item}
+              locale={locale}
+              data-testid="gallery-slide"
+              className={SLIDE_CLASS}
+              sizes="(min-width: 1024px) 28vw, (min-width: 640px) 42vw, 78vw"
+              priority={false}
+            />
+          ),
+        )}
       </div>
 
       {gallery.length > 1 && (
