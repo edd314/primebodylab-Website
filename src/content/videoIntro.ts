@@ -45,6 +45,30 @@ const data: VideoIntro[] = [
       en: 'Play video',
     },
   },
+  {
+    src: '/videos/thoracic-mobility-reel.mp4',
+    poster: '/images/thoracic-mobility-poster.jpg',
+    alt: {
+      de: 'Eddie zeigt eine Mobilisationsübung für die Brustwirbelsäule mit einer Faszienrolle',
+      en: 'Eddie demonstrating a thoracic spine mobility exercise using a foam roller',
+    },
+    eyebrow: {
+      de: 'Mobility-Tipps',
+      en: 'Mobility tips',
+    },
+    heading: {
+      de: 'Lockere deinen oberen Rücken',
+      en: 'Loosen up your upper back',
+    },
+    body: {
+      de: 'Ich zeige dir, wie du Verspannungen in der Brustwirbelsäule, im oberen Rücken und in den Schultern mit einfachen Übungen selbst lösen kannst — dieselben Tipps, die ich auch meinen Klienten im Studio gebe.',
+      en: 'I show you how to ease tightness in your thoracic spine, upper back and shoulders with simple exercises you can do yourself — the same tips I give my clients in the studio.',
+    },
+    playLabel: {
+      de: 'Video abspielen',
+      en: 'Play video',
+    },
+  },
 ];
 
 export const videoIntros = data.map((entry) => videoIntroSchema.parse(entry));
