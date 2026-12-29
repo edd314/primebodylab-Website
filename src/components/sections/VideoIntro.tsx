@@ -8,12 +8,14 @@ function VideoCard({locale, video}: {locale: Locale; video: VideoIntroContent}) 
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div>
+    <div className="flex h-full flex-col">
       <h2 className="text-xs uppercase tracking-[0.2em] text-sage">{video.eyebrow[locale]}</h2>
-      <h3 className="mt-2 font-display text-2xl leading-snug text-balance">{video.heading[locale]}</h3>
+      <h3 className="mt-2 font-display text-xl leading-snug text-balance">{video.heading[locale]}</h3>
       {video.body && <p className="mt-2 text-sm text-muted">{video.body[locale]}</p>}
 
-      <div className="relative mt-7 aspect-[9/16] w-full max-w-sm overflow-hidden rounded-2xl bg-surface">
+      <div className="min-h-7 flex-1" aria-hidden="true" />
+
+      <div className="relative aspect-[9/16] w-full max-w-sm overflow-hidden rounded-2xl bg-surface">
         {playing ? (
           <video
             src={video.src}
