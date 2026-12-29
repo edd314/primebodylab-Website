@@ -85,12 +85,14 @@ export function BookingGate({locale, service}: {locale: Locale; service: Service
       </div>
 
       {loaded ? (
-        <iframe
-          data-testid="booking-frame"
-          src={src}
-          title={copy.heading}
-          className="mt-8 h-[800px] w-full border border-line"
-        />
+        <div className="mt-8 rounded-lg border border-line bg-surface p-3">
+          <iframe
+            data-testid="booking-frame"
+            src={src}
+            title={copy.heading}
+            className="h-[800px] w-full rounded border-0 bg-white"
+          />
+        </div>
       ) : (
         <div className="mt-8 border border-line bg-surface p-8 text-center">
           <p

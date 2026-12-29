@@ -18,7 +18,7 @@ export default function OpengraphImage() {
         style={{
           width: '100%',
           height: '100%',
-          background: '#F7F1E7',
+          background: '#2B2116',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
@@ -31,7 +31,7 @@ export default function OpengraphImage() {
             display: 'flex',
             fontSize: 96,
             fontWeight: 900,
-            color: '#2B2116',
+            color: '#F7F1E7',
             letterSpacing: -2,
             textTransform: 'uppercase',
             fontFamily: 'sans-serif',
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
             marginTop: 24,
             fontSize: 36,
             fontWeight: 700,
-            color: '#6B4A31',
+            color: '#D9B66B',
             textTransform: 'uppercase',
             letterSpacing: 4,
             fontFamily: 'sans-serif',
@@ -58,7 +58,7 @@ export default function OpengraphImage() {
             display: 'flex',
             marginTop: 40,
             fontSize: 28,
-            color: '#6E6049',
+            color: '#C9BBA3',
             fontFamily: 'sans-serif',
           }}
         >

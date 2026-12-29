@@ -1,36 +1,39 @@
 @import "tailwindcss";
 
 /**
- * "Soft Modern" theme — light cream background, coffee-brown and olive-
- * green accents, same as the original "Warm Calm" palette. Replaces
- * "Bold Contrast" (dark espresso background) — the modernization here
- * comes from layout (floating pill nav, organic shapes, card-based
- * sections) rather than a darker palette. Token NAMES stay stable
- * (bone/ink/forest/sage/muted/line/surface) — only the values moved, same
- * mechanism as every previous theme swap on this project:
+ * "Espresso Classic" theme — warm dark coffee-brown background with cream
+ * text, gold accent for CTAs, brightened sage for secondary accents.
+ * Replaces "Soft Modern" (light cream background) — token NAMES stay
+ * stable (bone/ink/forest/sage/muted/line/surface), only the values moved,
+ * same mechanism as every previous theme swap on this project:
  *
- * - bone    page background: dark espresso -> warm cream.
- * - ink     primary text: warm cream -> warm espresso (not pure black).
- * - forest  primary accent (solid-fill buttons, bands): warm cream ->
- *           coffee brown. `bone`'s new cream value is still light enough
- *           to read on `forest`'s new brown value, so every existing
- *           `bg-forest` + `text-bone` pairing keeps working unchanged.
+ * - bone    page background: warm cream -> dark espresso. Also used as
+ *           button TEXT color (`text-bone` on `bg-forest`), so its new
+ *           dark value still reads correctly now that `forest` is a
+ *           light gold: dark text on a light button.
+ * - ink     primary text: warm espresso -> warm cream (not pure white —
+ *           pure white reads cold against a warm brown background).
+ * - forest  primary accent (solid-fill buttons, bands): coffee brown ->
+ *           warm gold. Deliberately reserved for CTAs and a few "wow"
+ *           moments, not every accent use, so it keeps feeling premium
+ *           rather than busy — `sage` still carries secondary accents.
  * - sage    secondary accent (taglines, hero last line, hover states):
- *           brightened olive -> deepened olive, to read clearly against
- *           the new light cream `bone` background.
+ *           deepened olive -> brightened olive, to read clearly against
+ *           the new dark espresso `bone` background.
  * - muted / line / surface were re-picked to sit correctly against the
- *           new light cream `bone` (surface: a step darker than bone,
- *           for card fills and floating chips; line: a soft warm tan
- *           border).
+ *           new dark espresso `bone` (surface: a step lighter than bone,
+ *           for card fills and floating chips; line: a warm brown
+ *           border). All text pairings verified at WCAG AAA contrast
+ *           (7.6:1 or higher) against the new `bone` background.
  */
 @theme {
-  --color-bone: #F7F1E7;
-  --color-ink: #2B2116;
-  --color-forest: #6B4A31;
-  --color-sage: #5C6640;
-  --color-muted: #6E6049;
-  --color-line: #DCCEB0;
-  --color-surface: #EFE6D3;
+  --color-bone: #2B2116;
+  --color-ink: #F7F1E7;
+  --color-forest: #D9B66B;
+  --color-sage: #A9BB82;
+  --color-muted: #C9BBA3;
+  --color-line: #50402B;
+  --color-surface: #3A2C1D;
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-inter), system-ui, sans-serif;

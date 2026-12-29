@@ -10,7 +10,7 @@ export default function Icon() {
         style={{
           width: '100%',
           height: '100%',
-          background: '#6B4A31',
+          background: '#D9B66B',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -21,7 +21,7 @@ export default function Icon() {
             display: 'flex',
             fontSize: 22,
             fontWeight: 900,
-            color: '#F7F1E7',
+            color: '#2B2116',
             fontFamily: 'sans-serif',
           }}
         >
