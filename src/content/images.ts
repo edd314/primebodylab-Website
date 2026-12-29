@@ -55,10 +55,14 @@ export const images = {
   wellnessMassageDetail: imageSchema.parse({
     src: '/images/eddie-wellness-massage-detail.jpg',
     alt: {
-      de: 'Eddie bei einer Nackenbehandlung im Studio',
-      en: 'Eddie treating a client’s neck in the studio',
+      de: 'Eddie bei einer Wellness & Recovery Massage',
+      en: 'Eddie performing a Wellness & Recovery Massage',
     },
     placeholder: false,
+    // Same tall portrait photo as `wellnessMassage`, but this one renders in
+    // an even wider 16/9–21/9 band on the service-detail page, so it needs
+    // the same low crop bias to keep the hands-on-back action in frame.
+    focus: 'center 85%',
   }),
 
   massage: imageSchema.parse({
