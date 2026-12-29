@@ -46,6 +46,10 @@ export const images = {
       en: 'Eddie performing a Wellness & Recovery Massage',
     },
     placeholder: false,
+    // Source photo is a tall portrait but the service-detail box is a very
+    // wide 16/9–21/9 band, so a default center crop only shows the
+    // forearm/plant area. Biasing low keeps the hands-on-back action in frame.
+    focus: 'center 85%',
   }),
 
   wellnessMassageDetail: imageSchema.parse({
