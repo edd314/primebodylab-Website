@@ -153,8 +153,10 @@ export const videoIntroSchema = z.object({
   alt: localizedText,
   eyebrow: localizedText,
   heading: localizedText,
-  body: localizedText,
+  body: localizedText.optional(),
   playLabel: localizedText,
+  /** Box shape for the clip itself; portrait (9:16) is the default for phone footage. */
+  aspect: z.enum(['portrait', 'landscape']).default('portrait'),
 });
 
 export type VideoIntro = z.infer<typeof videoIntroSchema>;

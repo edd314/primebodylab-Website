@@ -1,4 +1,4 @@
-import {imageSchema, videoClipSchema, type GalleryItem} from './schema';
+import {imageSchema, type GalleryItem} from './schema';
 
 /**
  * Homepage "behind the scenes" gallery — candid session/studio photos and
@@ -40,17 +40,6 @@ export const gallery: GalleryItem[] = [
         en: 'Eddie treating a client’s neck in the studio',
       },
       placeholder: false,
-    }),
-  },
-  {
-    ...videoClipSchema.parse({
-      kind: 'video',
-      src: '/videos/gallery-session-clip.mp4',
-      poster: '/images/gallery-session-clip-poster.jpg',
-      alt: {
-        de: 'Eddie beim assistierten Dehnen eines Klienten im Studio',
-        en: 'Eddie performing an assisted stretch on a client in the studio',
-      },
     }),
   },
   {
