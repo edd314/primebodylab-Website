@@ -40,7 +40,7 @@ export const images = {
   }),
 
   wellnessMassage: imageSchema.parse({
-    src: '/images/eddie-wellness-massage.png',
+    src: '/images/eddie-wellness-massage.jpg',
     alt: {
       de: 'Eddie bei einer Wellness & Recovery Massage',
       en: 'Eddie performing a Wellness & Recovery Massage',
