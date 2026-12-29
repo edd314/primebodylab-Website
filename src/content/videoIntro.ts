@@ -20,14 +20,13 @@ const data: VideoIntro[] = [
       de: 'Video abspielen',
       en: 'Play video',
     },
-    aspect: 'portrait',
   },
   {
-    src: '/videos/assisted-stretch-reel.mp4',
-    poster: '/images/assisted-stretch-poster.jpg',
+    src: '/videos/assisted-stretch-session.mp4',
+    poster: '/images/assisted-stretch-session-poster.jpg',
     alt: {
-      de: 'Eddie bei einer assistierten Dehnung der Hüfte im Studio',
-      en: 'Eddie performing an assisted hip stretch in the studio',
+      de: 'Eddie bei einer assistierten Dehnung der Hüfte und Beine im Studio',
+      en: 'Eddie performing an assisted hip and leg stretch in the studio',
     },
     eyebrow: {
       de: 'Assistiertes Dehnen',
@@ -38,39 +37,13 @@ const data: VideoIntro[] = [
       en: "Mobility you can't reach on your own",
     },
     body: {
-      de: 'Eddie führt dich durch eine Dehnung, die tiefer geht, als du es allein schaffen würdest.',
-      en: 'Eddie guides you through a stretch that goes deeper than you could reach alone.',
+      de: 'Eddie führt dich durch Dehnungen für Hüfte und Beine, die tiefer gehen, als du es allein schaffen würdest.',
+      en: 'Eddie guides you through hip and leg stretches that go deeper than you could reach alone.',
     },
     playLabel: {
       de: 'Video abspielen',
       en: 'Play video',
     },
-    aspect: 'landscape',
-  },
-  {
-    src: '/videos/leg-stretch-reel.mp4',
-    poster: '/images/leg-stretch-poster.jpg',
-    alt: {
-      de: 'Eddie bei einer assistierten Bein- und Hüftdehnung im Studio',
-      en: 'Eddie performing an assisted leg and hip stretch in the studio',
-    },
-    eyebrow: {
-      de: 'Assistiertes Dehnen',
-      en: 'Assisted stretching',
-    },
-    heading: {
-      de: 'Entspannung für Hüfte und Beine',
-      en: 'Release for your hips and legs',
-    },
-    body: {
-      de: 'Eine geführte Dehnung für Hüfte und Beine, die Verspannungen löst, an die du allein nicht herankommst.',
-      en: 'A guided hip and leg stretch that releases tension you can\'t get to on your own.',
-    },
-    playLabel: {
-      de: 'Video abspielen',
-      en: 'Play video',
-    },
-    aspect: 'landscape',
   },
 ];
 

@@ -13,11 +13,7 @@ function VideoCard({locale, video}: {locale: Locale; video: VideoIntroContent}) 
       <h3 className="mt-2 font-display text-2xl leading-snug text-balance">{video.heading[locale]}</h3>
       {video.body && <p className="mt-2 text-sm text-muted">{video.body[locale]}</p>}
 
-      <div
-        className={`relative mt-7 w-full overflow-hidden rounded-2xl bg-surface ${
-          video.aspect === 'landscape' ? 'aspect-video max-w-xl' : 'aspect-[9/16] max-w-sm'
-        }`}
-      >
+      <div className="relative mt-7 aspect-[9/16] w-full max-w-sm overflow-hidden rounded-2xl bg-surface">
         {playing ? (
           <video
             src={video.src}
